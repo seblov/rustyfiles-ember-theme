@@ -1,0 +1,13 @@
+RustyFiles Ember theme for Linux Mint Cinnamon
+Copyright (c) 2026 Seb
+
+The theme, scripts, wallpaper and icon artwork in this package are released
+under the MIT License (see /usr/share/rustyfiles-ember-theme/LICENSE).
+RustyFiles-derived
+brand artwork and icons originate from the public gelenmedya/rustyfiles
+project (https://github.com/gelenmedya/rustyfiles, MIT License). Fonts are
+redistributed under the SIL Open Font License 1.1; their license texts are
+installed under /usr/share/rustyfiles-ember-theme/fonts/licenses/ and
+/usr/share/doc/rustyfiles-ember-theme/font-licenses/.
+
+This package is provided "as is", without warranty of any kind.

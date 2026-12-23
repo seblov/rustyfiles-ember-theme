@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d3d43"/>
+      <stop offset="0.45" stop-color="#232327"/>
+      <stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.53" r="0.46">
+      <stop offset="0" stop-color="#ff5a1a" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#ff2d2d" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#ff2d2d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb03a"/>
+      <stop offset="0.42" stop-color="#ff7a1a"/>
+      <stop offset="0.78" stop-color="#ff3b2e"/>
+      <stop offset="1" stop-color="#ff2424"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.44"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <clipPath id="clip-circle"><circle cx="128" cy="128" r="121"/></clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="121" fill="url(#bg)"/>
+  <g clip-path="url(#clip-circle)">
+    <circle cx="128" cy="128" r="121" fill="url(#glow)"/>
+    <g transform="translate(36 34) scale(7.8)">
+      <polygon points="13,2 3,14 12,14 11,22 21,10 12,10" fill="url(#bolt)" stroke="url(#bolt)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <circle cx="128" cy="128" r="121" fill="none" stroke="url(#rim)" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,18 @@
+Package: rustyfiles-ember-theme
+Version: @VERSION@
+Section: x11
+Priority: optional
+Architecture: all
+Depends: python3, dconf-cli, libglib2.0-bin, fontconfig, gtk-update-icon-cache, desktop-file-utils
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: Seb <seb@localhost>
+Description: RustyFiles Ember desktop theme for Linux Mint Cinnamon
+ Complete dark ember theme inspired by RustyFiles: Cinnamon/GTK2-4/Metacity
+ theme, RustyFiles icon theme with circular orange-to-red Start icon,
+ Instrument Sans / Bricolage Grotesque / Doto fonts, Ember Ribbon
+ wallpapers, compact 28px panel layout, zero animations, GNOME Terminal
+ profile, T3 Code theme and Brave extras.
+ .
+ Installing the package applies the theme for the active desktop user and
+ adds "Apply RustyFiles Ember Theme" to the applications menu so the look
+ can be re-applied or applied for another user at any time.

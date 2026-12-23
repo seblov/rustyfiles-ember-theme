@@ -1,0 +1,23 @@
+#!/bin/bash
+set -u
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  if [ -f /etc/lightdm/slick-greeter.conf.rustyfiles-created ]; then
+    rm -f /etc/lightdm/slick-greeter.conf /etc/lightdm/slick-greeter.conf.rustyfiles-created
+  else
+    LATEST="$(ls -t /etc/lightdm/slick-greeter.conf.bak-rustyfiles-* 2>/dev/null | head -1 || true)"
+    if [ -n "$LATEST" ]; then
+      cp -a "$LATEST" /etc/lightdm/slick-greeter.conf || true
+    fi
+  fi
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f >/dev/null 2>&1 || true
+  fi
+  if command -v update-desktop-database >/dev/null 2>&1 && [ -d /usr/share/applications ]; then
+    update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+  fi
+  echo "rustyfiles-ember-theme: system files removed."
+  echo "Per-user theme files and settings remain in the user's home folder."
+  echo "Use your backup in ~/.rustyfiles-theme-backup/latest to revert user settings if needed."
+fi
+exit 0

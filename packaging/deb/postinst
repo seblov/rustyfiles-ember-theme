@@ -1,0 +1,123 @@
+#!/bin/bash
+set -u
+
+THEME="RustyFiles-Ember"
+ICON="RustyFiles"
+
+refresh_caches() {
+  if command -v gtk-update-icon-cache >/dev/null 2>&1 && [ -d "/usr/share/icons/$ICON" ]; then
+    gtk-update-icon-cache -f -t "/usr/share/icons/$ICON" >/dev/null 2>&1 || true
+  fi
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f >/dev/null 2>&1 || true
+  fi
+  if command -v update-desktop-database >/dev/null 2>&1 && [ -d /usr/share/applications ]; then
+    update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+  fi
+}
+
+configure_greeter() {
+  [ -d /etc/lightdm ] || return 0
+  if [ -f /etc/lightdm/slick-greeter.conf ]; then
+    cp -a /etc/lightdm/slick-greeter.conf "/etc/lightdm/slick-greeter.conf.bak-rustyfiles-$(date +%Y%m%d-%H%M%S)" 2>/dev/null || true
+  else
+    : > /etc/lightdm/slick-greeter.conf.rustyfiles-created
+  fi
+  cat > /etc/lightdm/slick-greeter.conf <<'GREETER'
+[Greeter]
+background=/usr/share/backgrounds/rustyfiles/rustyfiles-ember.png
+theme-name=RustyFiles-Ember
+icon-theme-name=RustyFiles
+font-name=Instrument Sans 10
+cursor-theme-name=Bibata-Modern-Classic
+draw-user-backgrounds=false
+clock-format=%a %d %b, %H:%M
+GREETER
+  chmod 644 /etc/lightdm/slick-greeter.conf
+}
+
+# Find the desktop user who should get the theme applied right away.
+find_desktop_user() {
+  TARGET_USER=""
+  TARGET_UID=""
+  if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ] && id "$SUDO_USER" >/dev/null 2>&1; then
+    TARGET_USER="$SUDO_USER"
+    TARGET_UID="$(id -u "$SUDO_USER")"
+    return 0
+  fi
+  if [ -n "${PKEXEC_UID:-}" ] && [ "$PKEXEC_UID" -ge 1000 ] 2>/dev/null; then
+    TARGET_UID="$PKEXEC_UID"
+    TARGET_USER="$(getent passwd "$TARGET_UID" | cut -d: -f1)"
+    [ -n "$TARGET_USER" ] && return 0
+  fi
+  local login_user login_uid
+  login_user="$(logname 2>/dev/null || true)"
+  if [ -n "$login_user" ] && id "$login_user" >/dev/null 2>&1; then
+    login_uid="$(id -u "$login_user")"
+    if [ "$login_uid" -ge 1000 ] 2>/dev/null; then
+      TARGET_USER="$login_user"
+      TARGET_UID="$login_uid"
+      return 0
+    fi
+  fi
+  # Prefer a user with an active desktop session bus.
+  local u uid
+  for u in $(who 2>/dev/null | awk '{print $1}' | sort -u); do
+    uid="$(id -u "$u" 2>/dev/null || true)"
+    if [ -n "$uid" ] && [ "$uid" -ge 1000 ] 2>/dev/null && [ -S "/run/user/$uid/bus" ]; then
+      TARGET_USER="$u"
+      TARGET_UID="$uid"
+      return 0
+    fi
+  done
+  for uid in $(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $3}'); do
+    if [ -S "/run/user/$uid/bus" ]; then
+      TARGET_UID="$uid"
+      TARGET_USER="$(getent passwd "$uid" | cut -d: -f1)"
+      return 0
+    fi
+  done
+  # Last resort: the first regular user.
+  uid="$(getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $3; exit}')"
+  if [ -n "$uid" ]; then
+    TARGET_UID="$uid"
+    TARGET_USER="$(getent passwd "$uid" | cut -d: -f1)"
+  fi
+}
+
+if [ "$1" = "configure" ]; then
+  refresh_caches
+  configure_greeter
+
+  if [ "${RUSTYFILES_DEB_SKIP_APPLY:-0}" != "1" ]; then
+    TARGET_USER=""
+    TARGET_UID=""
+    find_desktop_user
+    if [ -n "$TARGET_USER" ] && [ -n "$TARGET_UID" ]; then
+      TARGET_HOME="$(getent passwd "$TARGET_UID" | cut -d: -f6)"
+      if [ -S "/run/user/$TARGET_UID/bus" ] && [ -x /usr/share/rustyfiles-ember-theme/install.sh ] && command -v runuser >/dev/null 2>&1; then
+        echo "rustyfiles-ember-theme: applying RustyFiles Ember for user $TARGET_USER..."
+        if runuser -u "$TARGET_USER" -- env \
+            HOME="$TARGET_HOME" \
+            XAUTHORITY="$TARGET_HOME/.Xauthority" \
+            XDG_RUNTIME_DIR="/run/user/$TARGET_UID" \
+            DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$TARGET_UID/bus" \
+            XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-X-Cinnamon}" \
+            /usr/share/rustyfiles-ember-theme/install.sh; then
+          echo "rustyfiles-ember-theme: theme applied for $TARGET_USER."
+        else
+          echo "rustyfiles-ember-theme: WARNING: automatic apply failed."
+          echo "Run 'Apply RustyFiles Ember Theme' from the applications menu or run: rustyfiles-ember-theme"
+        fi
+      else
+        echo "rustyfiles-ember-theme: no active desktop session detected for $TARGET_USER."
+        echo "After logging in, run 'Apply RustyFiles Ember Theme' from the applications menu or run: rustyfiles-ember-theme"
+      fi
+    else
+      echo "rustyfiles-ember-theme: no regular desktop user found."
+      echo "Log in and run 'Apply RustyFiles Ember Theme' from the applications menu or run: rustyfiles-ember-theme"
+    fi
+  fi
+fi
+
+exit 0

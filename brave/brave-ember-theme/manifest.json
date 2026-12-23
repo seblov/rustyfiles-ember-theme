@@ -1,0 +1,163 @@
+{
+  "manifest_version": 3,
+  "name": "RustyFiles Ember",
+  "version": "1.0.0",
+  "description": "RustyFiles signature dark ember theme: charcoal glass surfaces with a warm #FF6A1A accent.",
+  "theme": {
+    "images": {
+      "theme_ntp_background": "images/ntp_background.png"
+    },
+    "colors": {
+      "frame": [
+        20,
+        20,
+        23
+      ],
+      "frame_inactive": [
+        16,
+        16,
+        19
+      ],
+      "frame_incognito": [
+        20,
+        20,
+        23
+      ],
+      "frame_incognito_inactive": [
+        16,
+        16,
+        19
+      ],
+      "toolbar": [
+        26,
+        26,
+        29
+      ],
+      "tab_text": [
+        242,
+        240,
+        236
+      ],
+      "tab_background_text": [
+        160,
+        157,
+        152
+      ],
+      "tab_line": [
+        255,
+        106,
+        26
+      ],
+      "tab_background_separator": [
+        255,
+        255,
+        255,
+        0.08
+      ],
+      "bookmark_text": [
+        242,
+        240,
+        236
+      ],
+      "toolbar_text": [
+        242,
+        240,
+        236
+      ],
+      "toolbar_button_icon": [
+        242,
+        240,
+        236
+      ],
+      "toolbar_field": [
+        20,
+        20,
+        23
+      ],
+      "toolbar_field_text": [
+        242,
+        240,
+        236
+      ],
+      "toolbar_field_border": [
+        255,
+        255,
+        255,
+        0.1
+      ],
+      "toolbar_field_focus": [
+        26,
+        26,
+        29
+      ],
+      "toolbar_field_text_focus": [
+        255,
+        255,
+        255
+      ],
+      "toolbar_field_border_focus": [
+        255,
+        106,
+        26
+      ],
+      "toolbar_field_highlight": [
+        255,
+        106,
+        26
+      ],
+      "toolbar_field_highlight_text": [
+        26,
+        13,
+        4
+      ],
+      "toolbar_field_separator": [
+        255,
+        255,
+        255,
+        0.08
+      ],
+      "button_background": [
+        38,
+        38,
+        42
+      ],
+      "ntp_background": [
+        15,
+        15,
+        18
+      ],
+      "ntp_text": [
+        242,
+        240,
+        236
+      ],
+      "ntp_link": [
+        255,
+        138,
+        76
+      ],
+      "omnibox_background": [
+        26,
+        26,
+        29
+      ],
+      "omnibox_text": [
+        242,
+        240,
+        236
+      ]
+    },
+    "tints": {
+      "buttons": [
+        0,
+        0,
+        1
+      ]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat",
+      "ntp_logo_alternate": 1
+    }
+  }
+}
